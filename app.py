@@ -20,7 +20,10 @@ from google import genai
 
 load_dotenv()
 
+# Gemini AI Setup
 API_KEY = os.getenv("GEMINI_API_KEY")
+
+MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 
 client = genai.Client(api_key=API_KEY) if API_KEY else None
 # Initialize business data
