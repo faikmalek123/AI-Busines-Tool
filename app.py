@@ -14,13 +14,15 @@ st.set_page_config(
     layout="wide"
 )
 
-# Gemini AI Setup
+import os
+from dotenv import load_dotenv
+from google import genai
+
+load_dotenv()
+
 API_KEY = os.getenv("GEMINI_API_KEY")
-MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
-client = genai.Client(api_key=AQ.Ab8RN6LEmcu2MOWiPrBhejindXpPWZHp93AT7ddk387f5wz68w) if API_KEY else None
-
-
+client = genai.Client(api_key=API_KEY) if API_KEY else None
 # Initialize business data
 def initialize_data():
 
